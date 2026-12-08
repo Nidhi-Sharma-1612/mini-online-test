@@ -1,9 +1,11 @@
+import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import helmet from 'helmet';
 import { pinoHttp } from 'pino-http';
 import { isDbConnected } from './db.js';
 import { logger } from './lib/logger.js';
+import { serveClient } from './lib/serveClient.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { attemptsRouter } from './modules/attempts/attempts.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
@@ -16,6 +18,8 @@ import { adminQuestionsRouter } from './modules/questions/questions.routes.js';
 export interface AppOptions {
   /** Max login/signup requests per IP per 15 minutes. Defaults to AUTH_RATE_LIMIT. */
   authRateLimit?: number;
+  /** Folder with the built React app. When set, it is served from the same origin. */
+  clientDistDir?: string;
 }
 
 export function createApp(options: AppOptions = {}) {
@@ -27,6 +31,7 @@ export function createApp(options: AppOptions = {}) {
   app.disable('x-powered-by');
 
   app.use(helmet());
+  app.use(compression());
   app.use(pinoHttp({ logger, autoLogging: { ignore: (req) => req.url === '/api/health' } }));
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
@@ -41,6 +46,9 @@ export function createApp(options: AppOptions = {}) {
   app.use('/api/attempts', attemptsRouter());
 
   app.use('/api', notFound);
+
+  if (options.clientDistDir) serveClient(app, options.clientDistDir);
+
   app.use(errorHandler);
 
   return app;
