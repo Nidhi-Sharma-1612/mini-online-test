@@ -1,5 +1,6 @@
 import type { RouteObject } from 'react-router';
 import { Layout } from '../components/Layout';
+import { Spinner } from '../components/Spinner';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { RouteErrorPage } from '../pages/RouteErrorPage';
 import { GuestOnly, RequireAuth } from './guards';
@@ -16,6 +17,8 @@ export const createRoutes = (): RouteObject[] => [
   {
     element: <Layout />,
     errorElement: <RouteErrorPage />,
+    // Shown for the moment the first page's code is downloading.
+    hydrateFallbackElement: <Spinner />,
     children: [
       {
         element: <GuestOnly />,

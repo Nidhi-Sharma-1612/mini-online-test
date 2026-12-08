@@ -11,7 +11,7 @@ export default defineConfig({
   server: {
     port: 5173,
     // Same-origin in dev too, so the httpOnly session cookie just works.
-    proxy: { '/api': 'http://localhost:4000' },
+    proxy: { '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:4000' },
   },
   test: {
     environment: 'jsdom',
