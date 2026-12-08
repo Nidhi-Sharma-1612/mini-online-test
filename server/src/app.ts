@@ -6,6 +6,7 @@ import { isDbConnected } from './db.js';
 import { logger } from './lib/logger.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { authRouter } from './modules/auth/auth.routes.js';
+import { adminQuestionsRouter } from './modules/questions/questions.routes.js';
 
 /**
  * Builds the Express app without starting it, so tests can drive it with
@@ -35,6 +36,7 @@ export function createApp(options: AppOptions = {}) {
   });
 
   app.use('/api/auth', authRouter({ rateLimit: options.authRateLimit }));
+  app.use('/api/admin/questions', adminQuestionsRouter());
 
   app.use('/api', notFound);
   app.use(errorHandler);
