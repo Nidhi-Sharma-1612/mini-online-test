@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Role } from './index.js';
+import type { Role } from './constants.js';
 
 const email = z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address').max(254));
 
