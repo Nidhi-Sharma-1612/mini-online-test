@@ -10,7 +10,9 @@
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "seed": "tsx src/seed/run.ts",
+    "seed:prod": "node dist/seed/run.js"
   },
   "devDependencies": {
     "@types/cookie-parser": "^1.4.10",

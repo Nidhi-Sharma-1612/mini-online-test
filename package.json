@@ -17,7 +17,9 @@
     "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
     "test": "npm run build:shared && npm run test --workspaces --if-present",
     "prepare": "husky",
-    "build:shared": "npm run build -w @mot/shared"
+    "build:shared": "npm run build -w @mot/shared",
+    "dev": "npm run build:shared && npm run dev -w @mot/server",
+    "seed": "npm run build:shared && npm run seed -w @mot/server"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs}": [
