@@ -8,8 +8,6 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-export const LoginPage = () => <Placeholder title="Log in" />;
-export const SignupPage = () => <Placeholder title="Sign up" />;
 export const DashboardPage = () => <Placeholder title="Dashboard" />;
 export const TestPage = () => <Placeholder title="Test" />;
 export const ResultPage = () => <Placeholder title="Result" />;

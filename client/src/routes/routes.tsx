@@ -1,13 +1,13 @@
 import type { RouteObject } from 'react-router';
 import { Layout } from '../components/Layout';
+import { LoginPage } from '../features/auth/LoginPage';
+import { SignupPage } from '../features/auth/SignupPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import {
   AdminQuestionsPage,
   DashboardPage,
   HistoryPage,
-  LoginPage,
   ResultPage,
-  SignupPage,
   TestPage,
 } from '../pages/placeholders';
 import { RouteErrorPage } from '../pages/RouteErrorPage';
