@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4100;
+/** Set to run the suite against a deployed app instead of a local server. */
+const REMOTE_URL = process.env.E2E_BASE_URL;
 
 export default defineConfig({
   testDir: './tests',
@@ -17,7 +19,7 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: REMOTE_URL ?? `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -26,12 +28,14 @@ export default defineConfig({
     { name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
   ],
   // Builds the client, then runs the production server that serves it.
-  webServer: {
-    command: 'npm run build -w @mot/client && npx tsx e2e/stack.ts',
-    cwd: '..',
-    url: `http://localhost:${PORT}/api/health`,
-    env: { E2E_API_PORT: String(PORT) },
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
-  },
+  webServer: REMOTE_URL
+    ? undefined
+    : {
+        command: 'npm run build -w @mot/client && npx tsx e2e/stack.ts',
+        cwd: '..',
+        url: `http://localhost:${PORT}/api/health`,
+        env: { E2E_API_PORT: String(PORT) },
+        reuseExistingServer: !process.env.CI,
+        timeout: 180_000,
+      },
 });

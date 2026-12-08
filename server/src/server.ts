@@ -3,9 +3,11 @@ import { createApp } from './app.js';
 import { env, isProd } from './config/env.js';
 import { connectDb, disconnectDb } from './db.js';
 import { logger } from './lib/logger.js';
+import { seed } from './seed/seed.js';
 
 async function main() {
   await connectDb();
+  if (env.SEED_ON_START) logger.info(await seed(), 'Demo data seeded');
 
   // In production the API also serves the built React app (one service, one origin).
   // In development, Vite serves the client and proxies /api here instead.

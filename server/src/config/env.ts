@@ -20,6 +20,12 @@ const envSchema = z.object({
   AUTH_RATE_LIMIT: z.coerce.number().int().positive().default(20),
   TEST_DURATION_SEC: z.coerce.number().int().positive().default(600),
   QUESTIONS_PER_TEST: z.coerce.number().int().positive().default(10),
+  // Run the idempotent seed on every start (demo users + sample questions).
+  // Useful on hosts without shell access, e.g. Render's free plan.
+  SEED_ON_START: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
 });
 

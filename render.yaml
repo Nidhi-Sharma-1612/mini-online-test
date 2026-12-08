@@ -1,0 +1,35 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# One web service runs the API and serves the built React app (same origin).
+services:
+  - type: web
+    name: mini-online-test
+    runtime: node
+    plan: free
+    # Pick the region closest to your users, and create the Atlas cluster in
+    # the same region (AWS Singapore = ap-southeast-1) to keep DB latency low.
+    region: singapore
+    # Dev dependencies (TypeScript, Vite) are needed to build, even though
+    # NODE_ENV is production at runtime.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    # Only deploy commits whose GitHub checks (CI) have passed.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: '22'
+      - key: MONGO_URI
+        sync: false # entered in the Render dashboard (your Atlas connection string)
+      - key: JWT_SECRET
+        generateValue: true # Render generates a long random secret
+      - key: TEST_DURATION_SEC
+        value: '600'
+      - key: QUESTIONS_PER_TEST
+        value: '10'
+      - key: SEED_ON_START
+        value: 'true'
+      # mongodb-memory-server is only used by tests; skip its ~100 MB download.
+      - key: MONGOMS_DISABLE_POSTINSTALL
+        value: '1'
