@@ -25,7 +25,7 @@ export class AppError extends Error {
   static notFound(message = 'Resource not found') {
     return new AppError(404, 'NOT_FOUND', message);
   }
-  static conflict(message: string) {
-    return new AppError(409, 'CONFLICT', message);
+  static conflict(message: string, code = 'CONFLICT') {
+    return new AppError(409, code, message);
   }
 }

@@ -5,6 +5,7 @@ import { pinoHttp } from 'pino-http';
 import { isDbConnected } from './db.js';
 import { logger } from './lib/logger.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
+import { attemptsRouter } from './modules/attempts/attempts.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { adminQuestionsRouter } from './modules/questions/questions.routes.js';
 
@@ -37,6 +38,7 @@ export function createApp(options: AppOptions = {}) {
 
   app.use('/api/auth', authRouter({ rateLimit: options.authRateLimit }));
   app.use('/api/admin/questions', adminQuestionsRouter());
+  app.use('/api/attempts', attemptsRouter());
 
   app.use('/api', notFound);
   app.use(errorHandler);
