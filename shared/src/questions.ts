@@ -23,10 +23,15 @@ export const questionInputSchema = z
       .min(0)
       .max(OPTIONS_PER_QUESTION - 1, 'Choose which option is correct'),
   })
-  .refine((q) => new Set(q.options.map((o) => o.toLowerCase())).size === q.options.length, {
-    path: ['options'],
-    message: 'Options must be different from each other',
-  });
+  // Only compare options that are filled in: empty ones already have their own
+  // error, and four blanks shouldn't also be reported as "duplicates".
+  .refine(
+    (q) => {
+      const filled = q.options.map((o) => o.toLowerCase()).filter(Boolean);
+      return new Set(filled).size === filled.length;
+    },
+    { path: ['options'], message: 'Options must be different from each other' },
+  );
 
 export type QuestionInput = z.infer<typeof questionInputSchema>;
 

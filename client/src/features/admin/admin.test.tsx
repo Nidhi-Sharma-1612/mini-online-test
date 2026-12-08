@@ -125,6 +125,8 @@ describe('Question form', () => {
     expect(await screen.findByText('Question must be at least 5 characters')).toBeInTheDocument();
     expect(screen.getAllByText('Option cannot be empty')).toHaveLength(4);
     expect(screen.getByText('Choose which option is correct')).toBeInTheDocument();
+    // Blank options are "empty", not "duplicates".
+    expect(screen.queryByText('Options must be different from each other')).not.toBeInTheDocument();
     expect(calls.some((c) => c.method === 'POST')).toBe(false);
   });
 
