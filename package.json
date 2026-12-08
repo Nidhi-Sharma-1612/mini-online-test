@@ -5,7 +5,8 @@
   "description": "Mini Online Test App (MERN + TypeScript)",
   "workspaces": [
     "shared",
-    "server"
+    "server",
+    "client"
   ],
   "engines": {
     "node": ">=20.11"
@@ -18,7 +19,7 @@
     "test": "npm run build:shared && npm run test --workspaces --if-present",
     "prepare": "husky",
     "build:shared": "npm run build -w @mot/shared",
-    "dev": "npm run build:shared && npm run dev -w @mot/server",
+    "dev": "npm run build:shared && concurrently -k -n api,web -c blue,magenta \"npm run dev -w @mot/server\" \"npm run dev -w @mot/client\"",
     "seed": "npm run build:shared && npm run seed -w @mot/server"
   },
   "lint-staged": {
@@ -31,8 +32,11 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
