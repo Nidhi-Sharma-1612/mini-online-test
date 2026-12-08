@@ -8,6 +8,4 @@ function Placeholder({ title }: { title: string }) {
   );
 }
 
-export const ResultPage = () => <Placeholder title="Result" />;
-export const HistoryPage = () => <Placeholder title="History" />;
 export const AdminQuestionsPage = () => <Placeholder title="Manage questions" />;
