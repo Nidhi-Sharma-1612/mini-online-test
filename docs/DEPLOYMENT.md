@@ -15,10 +15,10 @@ You need about 15 minutes, a GitHub account with this repo, and two free account
    - replace `<db_password>` with the password from step 3
    - add the database name `mini-online-test` after `.net/`
 
-   It should look like this:
+   It should have this shape (keep it private, and never commit it):
 
    ```
-   mongodb+srv://appuser:S3cretPass@cluster0.abcde.mongodb.net/mini-online-test?retryWrites=true&w=majority&appName=Cluster0
+   mongodb+srv://<username>:<password>@<cluster-host>/mini-online-test?retryWrites=true&w=majority
    ```
 
 ## 2. Render
