@@ -6,7 +6,7 @@ A timed online MCQ test app built with **MongoDB, Express, React and Node.js**, 
 
 Students sign up, take a 10-question test with a 10-minute timer, and review their results and past attempts. Admins manage the question bank.
 
-**Live demo:** _coming soon (being deployed to Render)_
+**Live demo:** **https://mini-online-test-6r4f.onrender.com**
 
 > The free hosting plan sleeps when idle, so the **first** request can take 30–60 seconds. After that the app is fast.
 
