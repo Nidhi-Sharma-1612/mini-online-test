@@ -2,7 +2,6 @@ import { loginSchema, signupSchema } from '@mot/shared';
 import { Router } from 'express';
 import { rateLimit } from 'express-rate-limit';
 import { env } from '../../config/env.js';
-import { requireAuth } from '../../middleware/auth.js';
 import { validate } from '../../middleware/validate.js';
 import * as auth from './auth.controller.js';
 
@@ -25,7 +24,7 @@ export function authRouter({
   router.post('/signup', authLimiter, validate({ body: signupSchema }), auth.signup);
   router.post('/login', authLimiter, validate({ body: loginSchema }), auth.login);
   router.post('/logout', auth.logout);
-  router.get('/me', requireAuth, auth.me);
+  router.get('/me', auth.me);
 
   return router;
 }

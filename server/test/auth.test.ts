@@ -98,9 +98,10 @@ describe('POST /api/auth/login', () => {
 });
 
 describe('session', () => {
-  it('GET /me requires a session', async () => {
+  it('GET /me returns user null (not an error) without a session', async () => {
     const res = await request(app).get('/api/auth/me');
-    expect(res.status).toBe(401);
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ user: null });
   });
 
   it('GET /me returns the logged-in user', async () => {
@@ -114,14 +115,15 @@ describe('session', () => {
     const res = await request(app)
       .get('/api/auth/me')
       .set('Cookie', `${SESSION_COOKIE}=eyJhbGciOiJub25lIn0.eyJzdWIiOiJ4In0.`);
-    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ user: null });
+    expect(sessionCookie(res)).toMatch(/Expires=Thu, 01 Jan 1970/); // stale cookie cleared
   });
 
   it('rejects the session of a user who no longer exists', async () => {
     const agent = await loginAs(app, 'student');
     await User.deleteMany({});
-    const res = await agent.get('/api/auth/me');
-    expect(res.status).toBe(401);
+    expect((await agent.get('/api/auth/me')).body).toEqual({ user: null });
+    expect((await agent.get('/api/attempts')).status).toBe(401);
   });
 
   it('logout clears the cookie', async () => {
@@ -129,7 +131,8 @@ describe('session', () => {
     const res = await agent.post('/api/auth/logout');
     expect(res.status).toBe(204);
     expect(sessionCookie(res)).toMatch(/Expires=Thu, 01 Jan 1970/);
-    expect((await agent.get('/api/auth/me')).status).toBe(401);
+    expect((await agent.get('/api/auth/me')).body).toEqual({ user: null });
+    expect((await agent.get('/api/attempts')).status).toBe(401);
   });
 });
 
