@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useNavigate } from 'react-router';
+import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from 'react-router';
 import { useCurrentUser, useLogout } from '../features/auth/hooks';
 
 export function Layout() {
@@ -14,7 +14,7 @@ export function Layout() {
         <div className="container app-header__inner">
           <Link to="/" className="brand">
             <img src="/favicon.svg" alt="" width={28} height={28} />
-            <span>Mini Online Test</span>
+            <span className="brand__name">Mini Online Test</span>
           </Link>
           {user && (
             <nav className="app-nav" aria-label="Main">
@@ -37,6 +37,7 @@ export function Layout() {
       <main className="container app-main">
         <Outlet />
       </main>
+      <ScrollRestoration />
     </>
   );
 }

@@ -106,7 +106,7 @@ export function AdminQuestionsPage() {
                     <span className="option__letter" aria-hidden="true">
                       {LETTERS[i]}
                     </span>
-                    <span>{option}</span>
+                    <span className="admin-option__text">{option}</span>
                     {i === q.correctIndex && <span className="review-option__note">✓ Correct</span>}
                   </li>
                 ))}

@@ -113,11 +113,15 @@ a {
   flex-wrap: wrap;
   gap: var(--space-1);
 }
+.app-nav a,
+.app-nav .btn {
+  white-space: nowrap;
+}
 .app-nav a {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-2);
   border-radius: var(--radius-sm);
   color: var(--color-muted);
   text-decoration: none;
@@ -129,6 +133,35 @@ a {
 .app-nav a.active {
   color: var(--color-primary);
   background: var(--color-primary-soft);
+}
+
+/* Phones: show just the logo so the navigation fits on one row. */
+@media (max-width: 559px) {
+  .app-nav {
+    gap: 0;
+  }
+  .brand__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .app-header__inner {
+    flex-wrap: nowrap;
+  }
+  .app-nav {
+    flex-wrap: nowrap;
+  }
+  .app-nav .btn--sm {
+    padding: 0 var(--space-2);
+  }
+}
+@media (min-width: 560px) {
+  .app-nav a {
+    padding: 0 var(--space-3);
+  }
 }
 
 .app-main {
@@ -481,6 +514,7 @@ a {
   gap: var(--space-2);
 }
 .option {
+  position: relative; /* anchors the visually hidden radio inside its option */
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -618,6 +652,45 @@ a {
   border-color: var(--color-primary);
 }
 
+/* Phones: the overview sits right under the timer as one compact row,
+   so answered/unanswered status is always visible without scrolling. */
+@media (max-width: 859px) {
+  .palette-card {
+    padding: var(--space-3);
+  }
+  .palette-card__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .palette {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    margin-bottom: var(--space-2);
+  }
+  .palette__item {
+    min-height: 36px;
+    padding: 0;
+    font-size: 0.85rem;
+    border-width: 1.5px;
+  }
+  .palette__check {
+    display: none; /* the green fill and the legend carry it; screen readers use the label */
+  }
+  .palette-legend {
+    margin-bottom: 0;
+    gap: var(--space-2) var(--space-3);
+  }
+  .palette-card__submit {
+    width: auto;
+    min-height: 36px;
+    margin-top: var(--space-2);
+    padding: 0 var(--space-4);
+  }
+}
+
 /* Tablet/desktop: question on the left, overview on the right, inline navigation. */
 @media (min-width: 860px) {
   .test-layout {
@@ -723,7 +796,7 @@ a {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
   gap: var(--space-3);
   margin: 0 0 var(--space-3);
 }
@@ -847,6 +920,15 @@ a {
 .review-option__note {
   font-size: 0.8rem;
   font-weight: 700;
+  /* own line on phones, aligned with the option text */
+  flex-basis: 100%;
+  padding-left: calc(32px + var(--space-3));
+}
+@media (min-width: 640px) {
+  .review-option__note {
+    flex-basis: auto;
+    padding-left: 0;
+  }
 }
 .review-option--answer {
   border-color: #9fd8b4;
@@ -932,10 +1014,23 @@ a {
 }
 .admin-option {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
+}
+.admin-option__text {
+  flex: 1;
+  min-width: 0;
+}
+.admin-option .review-option__note {
+  padding-left: calc(26px + var(--space-2));
+}
+@media (min-width: 640px) {
+  .admin-option .review-option__note {
+    padding-left: 0;
+  }
 }
 .admin-option .option__letter {
   width: 26px;
@@ -986,6 +1081,7 @@ a {
   gap: var(--space-2);
 }
 .option-editor__correct {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: var(--tap);

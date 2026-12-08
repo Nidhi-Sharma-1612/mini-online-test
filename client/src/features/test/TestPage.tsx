@@ -109,6 +109,21 @@ function TestRunner({ attempt }: { attempt: ClockedAttempt }) {
         <Timer remainingMs={remainingMs} />
       </div>
 
+      {/* Overview comes before the question in the DOM so keyboard focus order
+          matches the phone layout; on desktop CSS grid places it on the right. */}
+      <aside className="card palette-card" aria-label="Question overview">
+        <h2 className="palette-card__title">Questions</h2>
+        <QuestionPalette answers={attempt.answers} current={index} onSelect={setIndex} />
+        <button
+          type="button"
+          className="btn btn--block palette-card__submit"
+          onClick={() => setConfirmOpen(true)}
+          disabled={locked}
+        >
+          Submit test
+        </button>
+      </aside>
+
       <section className="card question-card" aria-labelledby="question-heading">
         <h2 id="question-heading" ref={headingRef} tabIndex={-1} className="question-number">
           Question {index + 1}
@@ -165,19 +180,6 @@ function TestRunner({ attempt }: { attempt: ClockedAttempt }) {
           </button>
         )}
       </nav>
-
-      <aside className="card palette-card" aria-label="Question overview">
-        <h2 className="palette-card__title">Questions</h2>
-        <QuestionPalette answers={attempt.answers} current={index} onSelect={setIndex} />
-        <button
-          type="button"
-          className="btn btn--block palette-card__submit"
-          onClick={() => setConfirmOpen(true)}
-          disabled={locked}
-        >
-          Submit test
-        </button>
-      </aside>
 
       <ConfirmDialog
         open={confirmOpen}
