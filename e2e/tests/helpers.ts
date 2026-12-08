@@ -1,4 +1,29 @@
-import { type Page, expect } from '@playwright/test';
+import { type Page, test as base, expect } from '@playwright/test';
+
+/**
+ * Every test fails if the browser logs a console error or throws an uncaught
+ * exception (including Content Security Policy violations). Reviewers will
+ * have DevTools open, so the console must stay clean.
+ */
+export const test = base.extend<{ consoleGuard: void }>({
+  consoleGuard: [
+    async ({ context }, use) => {
+      const problems: string[] = [];
+      const watch = (page: Page) => {
+        page.on('console', (msg) => {
+          if (msg.type() === 'error') problems.push(`console.error: ${msg.text()}`);
+        });
+        page.on('pageerror', (err) => problems.push(`uncaught: ${err.message}`));
+      };
+      context.pages().forEach(watch);
+      context.on('page', watch);
+      await use();
+      expect(problems, 'browser console must stay clean').toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+export { expect };
 
 export const PASSWORD = 'Password123';
 

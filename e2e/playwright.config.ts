@@ -1,7 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const API_PORT = 4100;
-const WEB_PORT = 5174;
+const PORT = 4100;
 
 export default defineConfig({
   testDir: './tests',
@@ -18,7 +17,7 @@ export default defineConfig({
   timeout: 60_000,
   expect: { timeout: 10_000 },
   use: {
-    baseURL: `http://localhost:${WEB_PORT}`,
+    baseURL: `http://localhost:${PORT}`,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
@@ -26,22 +25,13 @@ export default defineConfig({
     // The assignment stresses mobile, so the whole suite runs on a phone.
     { name: 'mobile-chrome', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: [
-    {
-      command: 'npx tsx e2e/stack.ts',
-      cwd: '..',
-      url: `http://localhost:${API_PORT}/api/health`,
-      env: { E2E_API_PORT: String(API_PORT) },
-      reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
-    },
-    {
-      command: `npm run dev -w @mot/client -- --port ${WEB_PORT} --strictPort --bypass-lock`,
-      cwd: '..',
-      url: `http://localhost:${WEB_PORT}`,
-      env: { API_PROXY_TARGET: `http://localhost:${API_PORT}` },
-      reuseExistingServer: !process.env.CI,
-      timeout: 120_000,
-    },
-  ],
+  // Builds the client, then runs the production server that serves it.
+  webServer: {
+    command: 'npm run build -w @mot/client && npx tsx e2e/stack.ts',
+    cwd: '..',
+    url: `http://localhost:${PORT}/api/health`,
+    env: { E2E_API_PORT: String(PORT) },
+    reuseExistingServer: !process.env.CI,
+    timeout: 180_000,
+  },
 });

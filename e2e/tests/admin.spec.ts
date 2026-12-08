@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-import { logInAsDemoAdmin, signUpStudent } from './helpers.js';
+import { expect, logInAsDemoAdmin, signUpStudent, test } from './helpers.js';
 
 test('a student cannot reach admin pages or admin APIs', async ({ page }) => {
   await signUpStudent(page);

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
-import { type Page, expect, test } from '@playwright/test';
-import { chooseOption, signUpStudent, waitForSaved } from './helpers.js';
+import type { Page } from '@playwright/test';
+import { chooseOption, expect, signUpStudent, test, waitForSaved } from './helpers.js';
 
 /** Fails on any WCAG 2.2 A/AA violation that axe-core can detect on the page. */
 async function expectNoA11yViolations(page: Page, name: string) {
