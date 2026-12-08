@@ -2,14 +2,10 @@ import type { RouteObject } from 'react-router';
 import { Layout } from '../components/Layout';
 import { LoginPage } from '../features/auth/LoginPage';
 import { SignupPage } from '../features/auth/SignupPage';
+import { DashboardPage } from '../features/dashboard/DashboardPage';
+import { TestPage } from '../features/test/TestPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
-import {
-  AdminQuestionsPage,
-  DashboardPage,
-  HistoryPage,
-  ResultPage,
-  TestPage,
-} from '../pages/placeholders';
+import { AdminQuestionsPage, HistoryPage, ResultPage } from '../pages/placeholders';
 import { RouteErrorPage } from '../pages/RouteErrorPage';
 import { GuestOnly, RequireAuth } from './guards';
 
