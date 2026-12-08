@@ -2,6 +2,10 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { chooseOption, expect, signUpStudent, test, waitForSaved } from './helpers.js';
 
+// Audit the final state of each page, not a half-faded frame of an entrance animation
+// (axe would measure contrast mid-fade). This also covers the reduced-motion styles.
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
 /** Fails on any WCAG 2.2 A/AA violation that axe-core can detect on the page. */
 async function expectNoA11yViolations(page: Page, name: string) {
   const { violations } = await new AxeBuilder({ page })

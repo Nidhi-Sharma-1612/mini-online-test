@@ -43,6 +43,12 @@ function useCurrentIndex(attemptId: string, total: number) {
 function TestRunner({ attempt }: { attempt: ClockedAttempt }) {
   const total = attempt.questions.length;
   const [index, setIndex] = useCurrentIndex(attempt.id, total);
+  // Which way the question slides in: forward from the right, back from the left.
+  const [direction, setDirection] = useState<'next' | 'prev'>('next');
+  const goTo = (i: number) => {
+    setDirection(i >= index ? 'next' : 'prev');
+    setIndex(i);
+  };
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
   const submitStarted = useRef(false);
@@ -116,7 +122,7 @@ function TestRunner({ attempt }: { attempt: ClockedAttempt }) {
           matches the phone layout; on desktop CSS grid places it on the right. */}
       <aside className="card palette-card" aria-label="Question overview">
         <h2 className="palette-card__title">Questions</h2>
-        <QuestionPalette answers={attempt.answers} current={index} onSelect={setIndex} />
+        <QuestionPalette answers={attempt.answers} current={index} onSelect={goTo} />
         <button
           type="button"
           className="btn btn--block palette-card__submit"
@@ -128,42 +134,44 @@ function TestRunner({ attempt }: { attempt: ClockedAttempt }) {
       </aside>
 
       <section className="card question-card" aria-labelledby="question-heading">
-        <h2 id="question-heading" ref={headingRef} tabIndex={-1} className="question-number">
-          Question {index + 1}
-        </h2>
-        <p className="question-text">{question.text}</p>
+        <div key={question.id} className={`question-anim question-anim--${direction}`}>
+          <h2 id="question-heading" ref={headingRef} tabIndex={-1} className="question-number">
+            Question {index + 1}
+          </h2>
+          <p className="question-text">{question.text}</p>
 
-        <fieldset className="options" disabled={locked}>
-          <legend className="visually-hidden">Choose one answer</legend>
-          {question.options.map((option, i) => (
-            <label key={i} className={`option ${selected === i ? 'option--selected' : ''}`}>
-              <input
-                type="radio"
-                name={`question-${question.id}`}
-                value={i}
-                checked={selected === i}
-                onChange={() => choose(i)}
-              />
-              <span className="option__letter" aria-hidden="true">
-                {LETTERS[i]}
-              </span>
-              <span className="option__text">{option}</span>
-            </label>
-          ))}
-        </fieldset>
+          <fieldset className="options" disabled={locked}>
+            <legend className="visually-hidden">Choose one answer</legend>
+            {question.options.map((option, i) => (
+              <label key={i} className={`option ${selected === i ? 'option--selected' : ''}`}>
+                <input
+                  type="radio"
+                  name={`question-${question.id}`}
+                  value={i}
+                  checked={selected === i}
+                  onChange={() => choose(i)}
+                />
+                <span className="option__letter" aria-hidden="true">
+                  {LETTERS[i]}
+                </span>
+                <span className="option__text">{option}</span>
+              </label>
+            ))}
+          </fieldset>
 
-        {selected !== null && !locked && (
-          <button type="button" className="btn btn--ghost btn--sm" onClick={() => choose(null)}>
-            Clear answer
-          </button>
-        )}
+          {selected !== null && !locked && (
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => choose(null)}>
+              Clear answer
+            </button>
+          )}
+        </div>
       </section>
 
       <nav className="test-nav" aria-label="Question navigation">
         <button
           type="button"
           className="btn btn--secondary"
-          onClick={() => setIndex(index - 1)}
+          onClick={() => goTo(index - 1)}
           disabled={index === 0}
         >
           ← Previous
@@ -178,7 +186,7 @@ function TestRunner({ attempt }: { attempt: ClockedAttempt }) {
             Submit test
           </button>
         ) : (
-          <button type="button" className="btn" onClick={() => setIndex(index + 1)}>
+          <button type="button" className="btn" onClick={() => goTo(index + 1)}>
             Next →
           </button>
         )}

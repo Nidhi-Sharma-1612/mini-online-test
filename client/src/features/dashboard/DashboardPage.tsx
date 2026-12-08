@@ -34,7 +34,12 @@ export function DashboardPage() {
   return (
     <div className="stack stack--lg">
       <header className="welcome">
-        <h1>Hi, {firstName} 👋</h1>
+        <h1>
+          Hi, {firstName}{' '}
+          <span className="welcome__wave" aria-hidden="true">
+            👋
+          </span>
+        </h1>
         <p className="muted">Ready when you are. Good luck!</p>
       </header>
 
@@ -90,7 +95,7 @@ function StartCard() {
         disabled={start.isPending}
       >
         {start.isPending ? 'Starting…' : 'Start test'}
-        {!start.isPending && <Icon name="arrowRight" size={18} />}
+        {!start.isPending && <Icon name="arrowRight" size={18} data-nudge />}
       </button>
     </section>
   );
@@ -121,7 +126,7 @@ function ResumeCard({ attempt, onExpired }: { attempt: ClockedAttempt; onExpired
       </div>
       <Link to="/test" className="btn btn--lg">
         Resume test
-        <Icon name="arrowRight" size={18} />
+        <Icon name="arrowRight" size={18} data-nudge />
       </Link>
     </section>
   );

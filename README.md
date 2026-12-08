@@ -21,11 +21,21 @@ The login page also has **Demo student** and **Demo admin** buttons that fill th
 
 ### Screenshots
 
-| Test (phone)                                                                                                                               | Result review (phone)                                                                                                                        | Admin (phone)                                                                                                                 |
-| ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| <img src="docs/screenshots/mobile-test.png" width="250" alt="Test page on a phone: timer, question panel, one question with four options"> | <img src="docs/screenshots/mobile-review.png" width="250" alt="Result review on a phone: the student's wrong answer and the correct answer"> | <img src="docs/screenshots/mobile-admin.png" width="250" alt="Admin question list on a phone with the correct option marked"> |
+**Desktop**
 
-<img src="docs/screenshots/desktop-test.png" width="760" alt="Test page on desktop: question on the left, question panel on the right">
+| Log in                                                                                                                                              | Student dashboard                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/desktop-login.png" width="420" alt="Login page: brand panel with feature highlights, login form and demo account cards"> | <img src="docs/screenshots/desktop-dashboard.png" width="420" alt="Student dashboard: how the test works, start button and progress panel"> |
+| **Taking the test**                                                                                                                                 | **Result**                                                                                                                                  |
+| <img src="docs/screenshots/desktop-test.png" width="420" alt="Test page: timer and progress bar, question with options, question panel">            | <img src="docs/screenshots/desktop-result.png" width="420" alt="Result page: score ring, correct, wrong and unanswered counts, review">     |
+
+<img src="docs/screenshots/desktop-admin.png" width="420" alt="Admin question bank: search, numbered questions with the correct option marked, edit and delete">
+
+**Phone**
+
+| Log in                                                                                                        | Test                                                                                                                              | Result                                                                                                    | Answer review                                                                                                                       | Admin                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/mobile-login.png" width="160" alt="Login page on a phone with demo account cards"> | <img src="docs/screenshots/mobile-test.png" width="160" alt="Test on a phone: timer, question panel in one row, selected answer"> | <img src="docs/screenshots/mobile-result.png" width="160" alt="Result on a phone: score ring and counts"> | <img src="docs/screenshots/mobile-review.png" width="160" alt="Answer review on a phone: your wrong answer and the correct answer"> | <img src="docs/screenshots/mobile-admin.png" width="160" alt="Admin question list on a phone with the correct option marked"> |
 
 ---
 
@@ -79,11 +89,34 @@ This is tested with **10 simultaneous submits** (exactly one succeeds), concurre
 - **Checked on a real browser:** every page was screenshotted at phone width (390px) and the issues found were fixed. The end-to-end suite runs on an emulated **Pixel 7**.
 - **Accessibility:** an automated **axe-core WCAG 2.2 AA** audit runs in CI. Keyboard navigation and screen-reader labels work, and the question panel doesn't rely on colour alone.
 
+## Design and user experience
+
+- **Clear roles:** students land on a dashboard that explains the rules and shows their progress. Admins land straight on the question bank. The header shows who is logged in (with an **Admin** badge) and stays at the top while you scroll.
+- **Built for phones first:**
+  - the timer and question panel stay at the top, Previous/Next stay at the bottom
+  - touch targets are at least 44px
+  - the selected answer is shown by colour, a filled letter and bold text, not colour alone
+- **Feedback at every step:** "Saving… / All answers saved" status, a progress bar, the timer turns amber at 1 minute and red at 30 seconds, a confirmation before submitting that says how many questions are unanswered, and a result message that matches the score.
+- **Subtle animations** that explain what changed rather than decorate:
+  - pages rise in and lists cascade
+  - the question slides in from the side you moved towards
+  - the chosen answer's letter pops
+  - the score ring fills up to your score
+  - dialogs scale into place
+
+  All of it is plain CSS. It is **switched off automatically** when the device asks for reduced motion (`prefers-reduced-motion`).
+
+- **Accessible:**
+  - keyboard navigation and visible focus rings
+  - screen-reader labels, and timer announcements only at milestones (5 min, 1 min, 30 sec)
+  - an automated **axe-core WCAG 2.2 AA** audit in CI
+- **Consistent look:** one set of colour, spacing and shadow tokens in [index.css](client/src/index.css), the Inter font served from the app itself (no third-party requests), and a small set of inline SVG icons.
+
 ## Tech stack
 
 | Layer    | Choices                                                                                                                                       |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Frontend | React 19, Vite, React Router, TanStack Query, React Hook Form, plain CSS (mobile-first)                                                       |
+| Frontend | React 19, Vite, React Router, TanStack Query, React Hook Form, plain CSS (mobile-first, CSS animations)                                       |
 | Backend  | Node.js, Express 5, Mongoose 9, Zod, bcrypt, JSON Web Tokens, Helmet (security headers and Content Security Policy), express-rate-limit, pino |
 | Shared   | One `shared` package with Zod schemas and types, used by **both** the forms and the API                                                       |
 | Testing  | Vitest, Supertest, mongodb-memory-server, Testing Library, Playwright, axe-core                                                               |
