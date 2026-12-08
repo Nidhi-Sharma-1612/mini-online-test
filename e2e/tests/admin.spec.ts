@@ -12,13 +12,25 @@ test('a student cannot reach admin pages or admin APIs', async ({ page }) => {
   expect(await res.text()).not.toContain('correctIndex');
 });
 
+test('an admin manages questions but cannot take a test', async ({ page }) => {
+  await logInAsDemoAdmin(page);
+  await expect(page.getByRole('link', { name: 'History' })).toHaveCount(0);
+
+  for (const path of ['/', '/test', '/history']) {
+    await page.goto(path);
+    await expect(page).toHaveURL('/admin/questions');
+  }
+
+  const res = await page.request.post('/api/attempts');
+  expect(res.status()).toBe(403);
+});
+
 test('an admin adds, edits and deletes a question', async ({ page }) => {
   const text = `E2E question ${Date.now()}?`;
   await logInAsDemoAdmin(page);
-  await page.getByRole('link', { name: 'Manage questions' }).click();
 
   // Add
-  await page.getByRole('link', { name: '+ Add question' }).click();
+  await page.getByRole('link', { name: 'Add question' }).click();
   await page.getByLabel('Question', { exact: true }).fill(text);
   for (const [i, letter] of ['A', 'B', 'C', 'D'].entries()) {
     await page.getByLabel(`Option ${letter}`, { exact: true }).fill(`Answer ${i + 1}`);

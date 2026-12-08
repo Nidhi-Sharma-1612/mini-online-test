@@ -2,6 +2,7 @@ import type { AdminQuestion } from '@mot/shared';
 import { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
+import { Icon } from '../../components/Icon';
 import { ErrorState } from '../../components/ErrorState';
 import { Spinner } from '../../components/Spinner';
 import { useAdminQuestions, useDeleteQuestion } from './hooks';
@@ -54,7 +55,8 @@ export function AdminQuestionsPage() {
           </p>
         </div>
         <Link to="/admin/questions/new" className="btn">
-          + Add question
+          <Icon name="plus" size={18} />
+          Add question
         </Link>
       </div>
 
@@ -118,6 +120,7 @@ export function AdminQuestionsPage() {
                   className="btn btn--secondary btn--sm"
                   aria-label={`Edit: ${q.text}`}
                 >
+                  <Icon name="pencil" size={16} />
                   Edit
                 </Link>
                 <button
@@ -126,6 +129,7 @@ export function AdminQuestionsPage() {
                   onClick={() => setToDelete(q)}
                   aria-label={`Delete: ${q.text}`}
                 >
+                  <Icon name="trash" size={16} />
                   Delete
                 </button>
               </div>

@@ -25,12 +25,12 @@ export function renderApp(url: string) {
   queryClient.setDefaultOptions({
     queries: { ...queryClient.getDefaultOptions().queries, retry: false },
   });
-  render(
+  const { unmount } = render(
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
     </QueryClientProvider>,
   );
-  return { router, queryClient };
+  return { router, queryClient, unmount };
 }
 
 export const student = { id: 's1', name: 'Sam Student', email: 's@x.com', role: 'student' };

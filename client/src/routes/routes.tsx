@@ -36,7 +36,8 @@ export const createRoutes = (): RouteObject[] => [
         ],
       },
       {
-        element: <RequireAuth />,
+        // Taking tests is for students only; the server enforces the same rule.
+        element: <RequireAuth role="student" />,
         children: [
           {
             path: '/',

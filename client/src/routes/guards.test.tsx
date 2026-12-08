@@ -43,6 +43,22 @@ describe('route guards', () => {
     expect(screen.getByRole('link', { name: 'Questions' })).toBeInTheDocument();
   });
 
+  it('sends an admin to the question bank instead of the student pages', async () => {
+    meReturns(admin);
+    for (const path of ['/', '/test', '/history', '/results/0123456789abcdef01234567']) {
+      const { router, unmount } = renderApp(path);
+      await waitFor(() => expect(router.state.location.pathname).toBe('/admin/questions'));
+      expect(screen.queryByRole('link', { name: 'History' })).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('lands an admin on the question bank after logging in', async () => {
+    meReturns(admin);
+    const { router } = renderApp('/login');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/questions'));
+  });
+
   it('shows a retry option when the server is unreachable', async () => {
     mockFetch(() => {
       throw new TypeError('Failed to fetch');

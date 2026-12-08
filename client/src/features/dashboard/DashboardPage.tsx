@@ -35,11 +35,7 @@ export function DashboardPage() {
     <div className="stack stack--lg">
       <header className="welcome">
         <h1>Hi, {firstName} 👋</h1>
-        <p className="muted">
-          {user?.role === 'admin'
-            ? 'Take a test yourself, or manage the question bank.'
-            : 'Ready when you are. Good luck!'}
-        </p>
+        <p className="muted">Ready when you are. Good luck!</p>
       </header>
 
       <div className="dashboard-grid">
@@ -52,20 +48,6 @@ export function DashboardPage() {
             <ResumeCard attempt={active.data} onExpired={() => active.refetch()} />
           ) : (
             <StartCard />
-          )}
-          {user?.role === 'admin' && (
-            <section className="card admin-cta">
-              <span className="icon-tile">
-                <Icon name="book" />
-              </span>
-              <div className="admin-cta__body">
-                <h2>Question bank</h2>
-                <p className="muted">Add, edit or delete the questions students are tested on.</p>
-              </div>
-              <Link to="/admin/questions" className="btn btn--secondary">
-                Manage questions
-              </Link>
-            </section>
           )}
         </div>
         <ProgressPanel />
@@ -108,6 +90,7 @@ function StartCard() {
         disabled={start.isPending}
       >
         {start.isPending ? 'Starting…' : 'Start test'}
+        {!start.isPending && <Icon name="arrowRight" size={18} />}
       </button>
     </section>
   );
@@ -138,6 +121,7 @@ function ResumeCard({ attempt, onExpired }: { attempt: ClockedAttempt; onExpired
       </div>
       <Link to="/test" className="btn btn--lg">
         Resume test
+        <Icon name="arrowRight" size={18} />
       </Link>
     </section>
   );

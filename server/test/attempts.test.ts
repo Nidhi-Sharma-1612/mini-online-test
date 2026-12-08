@@ -44,6 +44,23 @@ describe('starting a test', () => {
     expect((await request(app).post('/api/attempts')).status).toBe(401);
   });
 
+  it('is for students only: admins get 403 on every attempts endpoint', async () => {
+    const admin = await loginAs(app, 'admin');
+    const id = '0123456789abcdef01234567';
+    const calls = [
+      admin.post('/api/attempts'),
+      admin.get('/api/attempts'),
+      admin.get('/api/attempts/active'),
+      admin.put(`/api/attempts/${id}/answers/${id}`).send({ selectedIndex: 0 }),
+      admin.post(`/api/attempts/${id}/submit`),
+      admin.get(`/api/attempts/${id}/result`),
+    ];
+    for (const res of await Promise.all(calls)) {
+      expect(res.status).toBe(403);
+    }
+    expect(await Attempt.countDocuments()).toBe(0);
+  });
+
   it('gives 10 distinct questions, a 10-minute expiry, and no answers', async () => {
     const res = await student.post('/api/attempts');
     expect(res.status).toBe(201);

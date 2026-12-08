@@ -4,7 +4,7 @@
 
 A timed online MCQ test app built with **MongoDB, Express, React and Node.js**, written in TypeScript end to end.
 
-Students sign up, take a 10-question test with a 10-minute timer, and review their results and past attempts. Admins manage the question bank.
+Students sign up, take a 10-question test with a 10-minute timer, and review their results and past attempts. Admins manage the question bank. They don't take tests, because they can see the answers.
 
 **Live demo:** **https://mini-online-test-6r4f.onrender.com**
 
@@ -38,7 +38,7 @@ The login page also has **Demo student** and **Demo admin** buttons that fill th
 | **3. Timer**             | 10-minute countdown that **auto-submits**. **Refreshing, closing or reopening the browser does not reset it**, because the server owns the deadline.                                                                                  |
 | **4. Result**            | Score and percentage, correct / wrong / unanswered counts, time taken, and every question with **your answer and the correct answer**, with filters.                                                                                  |
 | **5. History**           | Past attempts, newest first, with **score, date and time taken**, plus best and average score. Each attempt links to its full result.                                                                                                 |
-| **6. Admin**             | **Add, edit and delete** questions, with validation: exactly 4 different options and one correct answer. Includes search.                                                                                                             |
+| **6. Admin**             | **Add, edit and delete** questions, with validation: exactly 4 different options and one correct answer. Includes search. Admins go straight to the question bank, and the server blocks them from taking tests (`403`).              |
 
 ## How the three tested requirements are met
 
@@ -176,11 +176,11 @@ npm run dev            # API on :4000, app on http://localhost:5173
 
 ## Testing
 
-| Suite                                          | Count | What it covers                                                                                                                                                                     |
-| ---------------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server (Vitest + Supertest, in-memory MongoDB) | 80    | Auth, access control, validation, answer secrecy, single and concurrent submit, concurrent start, timer expiry and grace period, auto-finalize, snapshots, history, static serving |
-| Client (Vitest + Testing Library)              | 60    | Route guards, forms, test page (saving, panel, refresh restore, server clock skew, double-tap, auto-submit), results, history, admin                                               |
-| End-to-end (Playwright, Pixel 7)               | 6     | Full student flow against the **production build**, refresh and reopen keep the timer, auto-submit, admin CRUD and access control, accessibility audit                             |
+| Suite                                          | Count | What it covers                                                                                                                                                                                |
+| ---------------------------------------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server (Vitest + Supertest, in-memory MongoDB) | 81    | Auth, access control, validation, answer secrecy, single and concurrent submit, concurrent start, timer expiry and grace period, auto-finalize, snapshots, history, static serving            |
+| Client (Vitest + Testing Library)              | 62    | Route guards, forms, test page (saving, panel, refresh restore, server clock skew, double-tap, auto-submit), results, history, admin                                                          |
+| End-to-end (Playwright, Pixel 7)               | 7     | Full student flow against the **production build**, refresh and reopen keep the timer, auto-submit, admin CRUD, admins blocked from taking tests, student access control, accessibility audit |
 
 **CI** ([GitHub Actions](.github/workflows/ci.yml)) runs lint, formatting, typecheck, all unit and API tests and the end-to-end suite on every push. The end-to-end tests also **fail on any browser console error**.
 
@@ -200,6 +200,7 @@ The app deploys to **Render** as a single web service from [`render.yaml`](rende
 - **httpOnly cookie, not localStorage:** JavaScript can't read the token, which limits the damage from an XSS bug. Because the app and API share one origin, there's no CORS setup. `SameSite=Lax` plus JSON-only APIs protect against CSRF.
 - **The server owns the timer:** a timer kept in the browser can be paused, edited or reset. Keeping `expiresAt` in the database makes refreshes, multiple tabs and closed browsers behave correctly.
 - **Lazy finalization instead of a background job:** expired tests are finalized the next time the student uses the app. This needs no scheduler and works on a free host that sleeps. The trade-off is that an abandoned test shows as "in progress" in the database until the student returns, though its score is already fixed by the deadline.
+- **Separate roles:** tests are for students only. An admin can see every correct answer, so a score from an admin would mean nothing. The server enforces this (`requireRole('student')` on `/api/attempts`), and the app sends admins to the question bank.
 - **Seed on start in production:** Render's free plan has no shell, so the idempotent seed runs on boot. The demo logins always work, and the sample questions are restored if a reviewer deletes them. The trade-off is that edits to sample questions are reverted on restart; questions an admin adds are kept.
 - **Out of scope for this assignment:**
   - password reset and email verification

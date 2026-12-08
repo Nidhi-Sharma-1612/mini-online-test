@@ -3,6 +3,7 @@ import { Navigate, Outlet, useLocation } from 'react-router';
 import { ErrorState } from '../components/ErrorState';
 import { Spinner } from '../components/Spinner';
 import { useCurrentUser } from '../features/auth/hooks';
+import { homeFor } from '../lib/roles';
 
 /**
  * Client-side guards are only for user experience (not showing pages that
@@ -15,7 +16,7 @@ export function RequireAuth({ role }: { role?: Role }) {
   if (isPending) return <Spinner />;
   if (isError) return <ErrorState message={error.message} onRetry={() => refetch()} />;
   if (!user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
-  if (role && user.role !== role) return <Navigate to="/" replace />;
+  if (role && user.role !== role) return <Navigate to={homeFor(user.role)} replace />;
   return <Outlet />;
 }
 
@@ -23,9 +24,9 @@ export function RequireAuth({ role }: { role?: Role }) {
 export function GuestOnly() {
   const { data: user, isPending } = useCurrentUser();
   const location = useLocation();
-  const from = (location.state as { from?: string } | null)?.from ?? '/';
+  const from = (location.state as { from?: string } | null)?.from;
 
   if (isPending) return <Spinner />;
-  if (user) return <Navigate to={from} replace />;
+  if (user) return <Navigate to={from ?? homeFor(user.role)} replace />;
   return <Outlet />;
 }

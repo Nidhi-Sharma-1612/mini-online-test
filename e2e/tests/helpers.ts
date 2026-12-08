@@ -43,7 +43,9 @@ export async function logInAsDemoAdmin(page: Page) {
   await page.goto('/login');
   await page.getByRole('button', { name: 'Demo admin' }).click();
   await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page.getByRole('link', { name: 'Manage questions' })).toBeVisible();
+  // Admins land straight on the question bank.
+  await expect(page).toHaveURL('/admin/questions');
+  await expect(page.getByRole('heading', { name: 'Manage questions' })).toBeVisible();
 }
 
 /** Taps answer option `index` (0 = A) like a user and waits for it to be selected. */

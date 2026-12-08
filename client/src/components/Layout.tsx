@@ -1,6 +1,15 @@
 import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from 'react-router';
 import { useCurrentUser, useLogout } from '../features/auth/hooks';
-import { Icon } from './Icon';
+import { homeFor } from '../lib/roles';
+import { Icon, type IconName } from './Icon';
+
+const NAV: Record<'student' | 'admin', { to: string; label: string; icon: IconName }[]> = {
+  student: [
+    { to: '/', label: 'Home', icon: 'home' },
+    { to: '/history', label: 'History', icon: 'history' },
+  ],
+  admin: [{ to: '/admin/questions', label: 'Questions', icon: 'book' }],
+};
 
 export function Layout() {
   const { data: user } = useCurrentUser();
@@ -13,17 +22,18 @@ export function Layout() {
     <div className="app-shell">
       <header className="app-header">
         <div className="container app-header__inner">
-          <Link to="/" className="brand">
+          <Link to={user ? homeFor(user.role) : '/'} className="brand">
             <img src="/favicon.svg" alt="" width={30} height={30} />
             <span className="brand__name">Mini Online Test</span>
           </Link>
           {user && (
             <nav className="app-nav" aria-label="Main">
-              <NavLink to="/" end>
-                Home
-              </NavLink>
-              <NavLink to="/history">History</NavLink>
-              {user.role === 'admin' && <NavLink to="/admin/questions">Questions</NavLink>}
+              {NAV[user.role].map((item) => (
+                <NavLink key={item.to} to={item.to} end={item.to === '/'}>
+                  <Icon name={item.icon} size={18} />
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
               <span className="user-chip" title={user.email}>
                 <span className="avatar" aria-hidden="true">
                   {initials(user.name)}

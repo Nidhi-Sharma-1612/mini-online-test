@@ -34,6 +34,7 @@
   --space-6: 32px;
   --space-7: 48px;
   --tap: 44px; /* minimum touch target */
+  --header-h: 64px;
 
   font-family:
     'Inter Variable',
@@ -117,6 +118,9 @@ a:hover {
 }
 
 .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
@@ -126,7 +130,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  min-height: 64px;
+  height: var(--header-h);
 }
 .brand {
   display: flex;
@@ -153,6 +157,7 @@ a:hover {
 .app-nav a {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 40px;
   padding: 0 var(--space-3);
   border-radius: 999px;
@@ -211,6 +216,9 @@ a:hover {
 
 /* Phones: logo mark only, icon-only log out, so everything fits on one row. */
 @media (max-width: 559px) {
+  :root {
+    --header-h: 56px;
+  }
   .brand__name,
   .app-nav__logout-text {
     position: absolute;
@@ -789,23 +797,6 @@ a:hover {
   align-self: flex-start;
   margin-top: var(--space-2);
 }
-.admin-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-}
-.admin-cta__body {
-  flex: 1 1 220px;
-}
-.admin-cta h2 {
-  margin-bottom: 2px;
-  font-size: 1.05rem;
-}
-.admin-cta p {
-  margin: 0;
-  font-size: 0.9rem;
-}
 .progress-panel h2 {
   font-size: 1.05rem;
 }
@@ -923,7 +914,7 @@ a:hover {
 }
 .test-bar {
   position: sticky;
-  top: 0;
+  top: calc(var(--header-h) + var(--space-2));
   z-index: 5;
   display: flex;
   flex-wrap: wrap;
@@ -1020,6 +1011,10 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-muted);
+}
+.question-number {
+  /* keep the heading clear of the sticky header and timer bar when scrolled to */
+  scroll-margin-top: 200px;
 }
 .question-number:focus {
   outline: none;
@@ -1265,7 +1260,7 @@ a:hover {
   .palette-card {
     grid-area: palette;
     position: sticky;
-    top: 132px;
+    top: calc(var(--header-h) + 124px);
   }
   .test-nav {
     grid-area: nav;
