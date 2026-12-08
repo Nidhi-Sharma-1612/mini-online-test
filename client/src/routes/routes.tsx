@@ -66,7 +66,22 @@ export const createRoutes = (): RouteObject[] => [
           {
             path: '/admin/questions',
             lazy: {
-              Component: async () => (await import('../pages/placeholders')).AdminQuestionsPage,
+              Component: async () =>
+                (await import('../features/admin/AdminQuestionsPage')).AdminQuestionsPage,
+            },
+          },
+          {
+            path: '/admin/questions/new',
+            lazy: {
+              Component: async () =>
+                (await import('../features/admin/QuestionFormPage')).QuestionFormPage,
+            },
+          },
+          {
+            path: '/admin/questions/:id/edit',
+            lazy: {
+              Component: async () =>
+                (await import('../features/admin/QuestionFormPage')).QuestionFormPage,
             },
           },
         ],

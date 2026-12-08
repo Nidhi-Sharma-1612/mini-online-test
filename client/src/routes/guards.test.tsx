@@ -4,14 +4,16 @@ import { admin, mockFetch, renderApp, student } from '../test/utils';
 
 const meReturns = (user: unknown) =>
   mockFetch((url) =>
-    url.endsWith('/api/auth/me')
-      ? user
-        ? { status: 200, body: { user } }
-        : {
-            status: 401,
-            body: { error: { code: 'UNAUTHORIZED', message: 'Authentication required' } },
-          }
-      : { status: 404 },
+    url.endsWith('/api/admin/questions')
+      ? { status: 200, body: { questions: [] } }
+      : url.endsWith('/api/auth/me')
+        ? user
+          ? { status: 200, body: { user } }
+          : {
+              status: 401,
+              body: { error: { code: 'UNAUTHORIZED', message: 'Authentication required' } },
+            }
+        : { status: 404 },
   );
 
 describe('route guards', () => {

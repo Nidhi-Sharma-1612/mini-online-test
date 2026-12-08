@@ -898,3 +898,124 @@ a {
   font-size: 1.5rem;
   color: var(--color-muted);
 }
+
+/* ---------- Admin ---------- */
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.page-header h1 {
+  margin-bottom: var(--space-1);
+}
+.admin-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.admin-options {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+@media (min-width: 640px) {
+  .admin-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.admin-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+}
+.admin-option .option__letter {
+  width: 26px;
+  height: 26px;
+  font-size: 0.8rem;
+}
+.admin-option--correct {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  font-weight: 600;
+}
+.admin-option--correct .option__letter {
+  background: var(--color-success);
+  color: #fff;
+}
+.admin-item__actions {
+  justify-content: flex-end;
+}
+.admin-item__delete {
+  color: var(--color-danger);
+}
+
+.question-form {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.question-form textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+.option-editor {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.option-editor legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: var(--space-1);
+}
+.option-editor__list {
+  margin-top: var(--space-3);
+  gap: var(--space-3);
+}
+.option-editor__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+.option-editor__correct {
+  display: grid;
+  place-items: center;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+.option-editor__correct input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.option-editor__correct .option__letter {
+  border: 2px solid var(--color-border);
+}
+.option-editor__correct:has(input:checked) .option__letter {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #fff;
+}
+.option-editor__correct:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  border-radius: 50%;
+}
+.option-editor__input {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.form-actions {
+  justify-content: flex-end;
+}
