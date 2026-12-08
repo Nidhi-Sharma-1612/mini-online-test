@@ -8,6 +8,8 @@ let mongo: MongoMemoryServer;
 beforeAll(async () => {
   mongo = await MongoMemoryServer.create();
   await connectDb(mongo.getUri());
+  // Build unique indexes up front so duplicate-key tests are deterministic.
+  await mongoose.syncIndexes();
 });
 
 afterEach(async () => {

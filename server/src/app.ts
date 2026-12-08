@@ -5,12 +5,18 @@ import { pinoHttp } from 'pino-http';
 import { isDbConnected } from './db.js';
 import { logger } from './lib/logger.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
+import { authRouter } from './modules/auth/auth.routes.js';
 
 /**
  * Builds the Express app without starting it, so tests can drive it with
  * Supertest and the server entry point can decide how to listen.
  */
-export function createApp() {
+export interface AppOptions {
+  /** Max login/signup requests per IP per 15 minutes. Defaults to AUTH_RATE_LIMIT. */
+  authRateLimit?: number;
+}
+
+export function createApp(options: AppOptions = {}) {
   const app = express();
 
   // Render (and most PaaS) terminate TLS at a proxy. Needed for secure cookies
@@ -27,6 +33,8 @@ export function createApp() {
     const db = isDbConnected() ? 'up' : 'down';
     res.status(db === 'up' ? 200 : 503).json({ status: db === 'up' ? 'ok' : 'degraded', db });
   });
+
+  app.use('/api/auth', authRouter({ rateLimit: options.authRateLimit }));
 
   app.use('/api', notFound);
   app.use(errorHandler);

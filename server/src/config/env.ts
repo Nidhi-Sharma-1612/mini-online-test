@@ -11,7 +11,13 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
-  JWT_EXPIRES_IN: z.string().default('1d'),
+  JWT_EXPIRES_IN_SEC: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(60 * 60 * 24),
+  BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(15).default(12),
+  AUTH_RATE_LIMIT: z.coerce.number().int().positive().default(20),
   TEST_DURATION_SEC: z.coerce.number().int().positive().default(600),
   QUESTIONS_PER_TEST: z.coerce.number().int().positive().default(10),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).optional(),
