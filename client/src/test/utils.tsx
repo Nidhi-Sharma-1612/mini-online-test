@@ -3,7 +3,7 @@ import { render } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter } from 'react-router';
 import { vi } from 'vitest';
 import { createQueryClient } from '../lib/queryClient';
-import { routes } from '../routes/routes';
+import { createRoutes } from '../routes/routes';
 
 type Handler = (url: string, init?: RequestInit) => { status: number; body?: unknown };
 
@@ -20,7 +20,7 @@ export function mockFetch(handler: Handler) {
 
 /** Renders the real app routes at a given URL. */
 export function renderApp(url: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [url] });
+  const router = createMemoryRouter(createRoutes(), { initialEntries: [url] });
   const queryClient = createQueryClient();
   queryClient.setDefaultOptions({
     queries: { ...queryClient.getDefaultOptions().queries, retry: false },

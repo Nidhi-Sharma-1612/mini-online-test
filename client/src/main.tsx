@@ -3,11 +3,11 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
 import { createQueryClient } from './lib/queryClient';
-import { routes } from './routes/routes';
+import { createRoutes } from './routes/routes';
 import './index.css';
 
 const queryClient = createQueryClient();
-const router = createBrowserRouter(routes);
+const router = createBrowserRouter(createRoutes());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -1,17 +1,18 @@
 import type { RouteObject } from 'react-router';
 import { Layout } from '../components/Layout';
-import { LoginPage } from '../features/auth/LoginPage';
-import { SignupPage } from '../features/auth/SignupPage';
-import { DashboardPage } from '../features/dashboard/DashboardPage';
-import { HistoryPage } from '../features/results/HistoryPage';
-import { ResultPage } from '../features/results/ResultPage';
-import { TestPage } from '../features/test/TestPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
-import { AdminQuestionsPage } from '../pages/placeholders';
 import { RouteErrorPage } from '../pages/RouteErrorPage';
 import { GuestOnly, RequireAuth } from './guards';
 
-export const routes: RouteObject[] = [
+/*
+ * Each page is code-split: its JavaScript is downloaded only when the page is
+ * first opened. That keeps the initial download small on mobile networks, and
+ * students never download the admin page's code.
+ *
+ * This is a factory, not a constant: React Router mutates route objects when
+ * it resolves lazy routes, so every router must get its own fresh copy.
+ */
+export const createRoutes = (): RouteObject[] => [
   {
     element: <Layout />,
     errorElement: <RouteErrorPage />,
@@ -19,22 +20,56 @@ export const routes: RouteObject[] = [
       {
         element: <GuestOnly />,
         children: [
-          { path: '/login', element: <LoginPage /> },
-          { path: '/signup', element: <SignupPage /> },
+          {
+            path: '/login',
+            lazy: { Component: async () => (await import('../features/auth/LoginPage')).LoginPage },
+          },
+          {
+            path: '/signup',
+            lazy: {
+              Component: async () => (await import('../features/auth/SignupPage')).SignupPage,
+            },
+          },
         ],
       },
       {
         element: <RequireAuth />,
         children: [
-          { path: '/', element: <DashboardPage /> },
-          { path: '/test', element: <TestPage /> },
-          { path: '/results/:id', element: <ResultPage /> },
-          { path: '/history', element: <HistoryPage /> },
+          {
+            path: '/',
+            lazy: {
+              Component: async () =>
+                (await import('../features/dashboard/DashboardPage')).DashboardPage,
+            },
+          },
+          {
+            path: '/test',
+            lazy: { Component: async () => (await import('../features/test/TestPage')).TestPage },
+          },
+          {
+            path: '/results/:id',
+            lazy: {
+              Component: async () => (await import('../features/results/ResultPage')).ResultPage,
+            },
+          },
+          {
+            path: '/history',
+            lazy: {
+              Component: async () => (await import('../features/results/HistoryPage')).HistoryPage,
+            },
+          },
         ],
       },
       {
         element: <RequireAuth role="admin" />,
-        children: [{ path: '/admin/questions', element: <AdminQuestionsPage /> }],
+        children: [
+          {
+            path: '/admin/questions',
+            lazy: {
+              Component: async () => (await import('../pages/placeholders')).AdminQuestionsPage,
+            },
+          },
+        ],
       },
       { path: '*', element: <NotFoundPage /> },
     ],

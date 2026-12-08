@@ -47,7 +47,7 @@ describe('LoginPage', () => {
     const { router } = renderApp('/history');
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
 
-    await userEvent.click(screen.getByRole('button', { name: 'Demo student' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Demo student' }));
     await userEvent.click(screen.getByRole('button', { name: 'Log in' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/history'));
   });
