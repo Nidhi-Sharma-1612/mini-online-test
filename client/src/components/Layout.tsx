@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, ScrollRestoration, useNavigate } from 'react-router';
 import { useCurrentUser, useLogout } from '../features/auth/hooks';
+import { Icon } from './Icon';
 
 export function Layout() {
   const { data: user } = useCurrentUser();
@@ -9,11 +10,11 @@ export function Layout() {
   const onLogout = () => logout.mutate(undefined, { onSettled: () => navigate('/login') });
 
   return (
-    <>
+    <div className="app-shell">
       <header className="app-header">
         <div className="container app-header__inner">
           <Link to="/" className="brand">
-            <img src="/favicon.svg" alt="" width={28} height={28} />
+            <img src="/favicon.svg" alt="" width={30} height={30} />
             <span className="brand__name">Mini Online Test</span>
           </Link>
           {user && (
@@ -23,12 +24,20 @@ export function Layout() {
               </NavLink>
               <NavLink to="/history">History</NavLink>
               {user.role === 'admin' && <NavLink to="/admin/questions">Questions</NavLink>}
+              <span className="user-chip" title={user.email}>
+                <span className="avatar" aria-hidden="true">
+                  {initials(user.name)}
+                </span>
+                <span className="user-chip__name">{user.name}</span>
+                {user.role === 'admin' && <span className="role-badge">Admin</span>}
+              </span>
               <button
-                className="btn btn--ghost btn--sm"
+                className="btn btn--ghost btn--sm app-nav__logout"
                 onClick={onLogout}
                 disabled={logout.isPending}
               >
-                Log out
+                <Icon name="logout" size={18} />
+                <span className="app-nav__logout-text">Log out</span>
               </button>
             </nav>
           )}
@@ -37,7 +46,19 @@ export function Layout() {
       <main className="container app-main">
         <Outlet />
       </main>
+      <footer className="app-footer">
+        <p className="container app-footer__inner">
+          Mini Online Test · Built with MongoDB, Express, React and Node.js
+        </p>
+      </footer>
       <ScrollRestoration />
-    </>
+    </div>
   );
+}
+
+function initials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  return (
+    (parts[0]?.[0] ?? '') + (parts.length > 1 ? (parts.at(-1)?.[0] ?? '') : '')
+  ).toUpperCase();
 }

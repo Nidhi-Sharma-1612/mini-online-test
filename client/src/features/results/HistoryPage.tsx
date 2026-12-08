@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ErrorState } from '../../components/ErrorState';
+import { Icon } from '../../components/Icon';
 import { Spinner } from '../../components/Spinner';
 import { formatDateTime, percent } from '../../lib/format';
 import { formatDuration } from '../test/time';
@@ -31,7 +32,15 @@ export function HistoryPage() {
 
   return (
     <div className="stack">
-      <h1>Your attempts</h1>
+      <div className="page-header">
+        <div>
+          <h1>Your attempts</h1>
+          <p className="muted">Every test you've submitted, newest first.</p>
+        </div>
+        <Link to="/" className="btn">
+          Take a new test
+        </Link>
+      </div>
       <dl className="stats card">
         <div className="stat">
           <dt>Attempts</dt>
@@ -54,14 +63,16 @@ export function HistoryPage() {
               <ScoreBadge score={a.score} total={a.total} size="sm" />
               <div className="history-item__body">
                 <strong>{formatDateTime(a.submittedAt)}</strong>
-                <span className="muted">
-                  Score {a.score}/{a.total} · Time taken {formatDuration(a.timeTakenSec)}
+                <span className="muted history-item__meta">
+                  <span>
+                    Score {a.score}/{a.total}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span>Time taken {formatDuration(a.timeTakenSec)}</span>
                 </span>
                 {a.timedOut && <span className="tag tag--unanswered">Time ran out</span>}
               </div>
-              <span className="history-item__arrow" aria-hidden="true">
-                ›
-              </span>
+              <Icon name="arrowRight" size={20} className="history-item__arrow" />
             </Link>
           </li>
         ))}

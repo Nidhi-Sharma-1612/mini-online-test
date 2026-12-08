@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { RouterProvider, createBrowserRouter } from 'react-router';
 import { createQueryClient } from './lib/queryClient';
 import { createRoutes } from './routes/routes';
+import '@fontsource-variable/inter';
 import './index.css';
 
 const queryClient = createQueryClient();

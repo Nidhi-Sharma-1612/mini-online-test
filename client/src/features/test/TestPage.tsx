@@ -107,6 +107,9 @@ function TestRunner({ attempt }: { attempt: ClockedAttempt }) {
           </div>
         </div>
         <Timer remainingMs={remainingMs} />
+        <div className="progress test-bar__progress" aria-hidden="true">
+          <span style={{ width: `${(answeredCount / total) * 100}%` }} />
+        </div>
       </div>
 
       {/* Overview comes before the question in the DOM so keyboard focus order

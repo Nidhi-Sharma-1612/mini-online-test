@@ -6,11 +6,22 @@ import { Link } from 'react-router';
 import { Field } from '../../components/form/Field';
 import { PasswordInput } from '../../components/form/PasswordInput';
 import { applyServerErrors } from '../../lib/formErrors';
+import { AuthShell } from './AuthShell';
 import { useLogin } from './hooks';
 
 const DEMO_ACCOUNTS = [
-  { label: 'Demo student', email: 'student@demo.com', password: 'Student@123' },
-  { label: 'Demo admin', email: 'admin@demo.com', password: 'Admin@123' },
+  {
+    label: 'Demo student',
+    hint: 'Take a test',
+    email: 'student@demo.com',
+    password: 'Student@123',
+  },
+  {
+    label: 'Demo admin',
+    hint: 'Manage questions',
+    email: 'admin@demo.com',
+    password: 'Admin@123',
+  },
 ] as const;
 
 export function LoginPage() {
@@ -41,9 +52,9 @@ export function LoginPage() {
   };
 
   return (
-    <section className="card card--narrow">
+    <AuthShell>
       <h1>Log in</h1>
-      <p className="muted">Welcome back! Log in to take your test.</p>
+      <p className="muted auth-card__lead">Welcome back! Log in to take your test.</p>
 
       <form className="stack" onSubmit={onSubmit} noValidate>
         {formError && (
@@ -89,20 +100,25 @@ export function LoginPage() {
       </p>
 
       <div className="demo-box">
-        <p className="muted">Reviewing the app? Use a demo account:</p>
-        <div className="row">
+        <p className="demo-box__title">Reviewing the app? Use a demo account</p>
+        <div className="demo-box__grid">
           {DEMO_ACCOUNTS.map((d) => (
             <button
               key={d.email}
               type="button"
-              className="btn btn--secondary btn--sm"
+              className="demo-account"
+              aria-describedby={`demo-${d.email}`}
               onClick={() => fillDemo(d.email, d.password)}
             >
-              {d.label}
+              <span className="demo-account__label">{d.label}</span>
+              <span className="demo-account__hint" id={`demo-${d.email}`} aria-hidden="true">
+                {d.hint}
+              </span>
             </button>
           ))}
         </div>
+        <p className="demo-box__note">Fills in the form. Then press Log in.</p>
       </div>
-    </section>
+    </AuthShell>
   );
 }

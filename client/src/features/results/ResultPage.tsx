@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router';
 import { ErrorState } from '../../components/ErrorState';
 import { Spinner } from '../../components/Spinner';
 import { ApiError } from '../../lib/api';
-import { formatDateTime } from '../../lib/format';
+import { formatDateTime, percent } from '../../lib/format';
 import { formatDuration } from '../test/time';
 import { useResult } from './hooks';
 import { ScoreBadge } from './ScoreBadge';
@@ -14,6 +14,14 @@ type Filter = 'all' | 'correct' | 'wrong' | 'unanswered';
 
 const statusOf = (q: ResultQuestion): Exclude<Filter, 'all'> =>
   q.isCorrect ? 'correct' : q.selectedIndex === null ? 'unanswered' : 'wrong';
+
+function verdict(score: number, total: number) {
+  const pct = percent(score, total);
+  if (pct >= 80) return 'Excellent work!';
+  if (pct >= 60) return 'Well done!';
+  if (pct >= 40) return 'Good effort';
+  return 'Keep practising';
+}
 
 export function ResultPage() {
   const { id = '' } = useParams();
@@ -62,7 +70,11 @@ export function ResultPage() {
       <section className="card result-summary" aria-labelledby="result-title">
         <ScoreBadge score={result.score} total={result.total} />
         <div className="result-summary__details">
+          <p className="result-summary__eyebrow">{verdict(result.score, result.total)}</p>
           <h1 id="result-title">Your result</h1>
+          <p className="muted result-summary__lead">
+            You answered {result.score} out of {result.total} questions correctly.
+          </p>
           {result.timedOut && (
             <p className="alert alert--warning">
               Time ran out, so your test was submitted automatically.

@@ -7,6 +7,7 @@ import { Field } from '../../components/form/Field';
 import { PasswordInput } from '../../components/form/PasswordInput';
 import { ApiError } from '../../lib/api';
 import { applyServerErrors } from '../../lib/formErrors';
+import { AuthShell } from './AuthShell';
 import { useSignup } from './hooks';
 
 export function SignupPage() {
@@ -36,9 +37,9 @@ export function SignupPage() {
   });
 
   return (
-    <section className="card card--narrow">
+    <AuthShell>
       <h1>Create an account</h1>
-      <p className="muted">Sign up to take the 10-minute test.</p>
+      <p className="muted auth-card__lead">Sign up to take the 10-minute test.</p>
 
       <form className="stack" onSubmit={onSubmit} noValidate>
         {formError && (
@@ -99,6 +100,6 @@ export function SignupPage() {
       <p className="center auth-switch">
         Already have an account? <Link to="/login">Log in</Link>
       </p>
-    </section>
+    </AuthShell>
   );
 }

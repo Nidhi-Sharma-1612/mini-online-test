@@ -94,6 +94,7 @@ export function AdminQuestionsPage() {
         <ul className="admin-list" aria-label="Questions">
           {filtered.map((q) => (
             <li key={q.id} className="card admin-item">
+              <span className="admin-item__number">Question {questions.indexOf(q) + 1}</span>
               <p className="question-text">{q.text}</p>
               <ul className="admin-options">
                 {q.options.map((option, i) => (

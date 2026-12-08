@@ -1,3 +1,4 @@
+import { Icon } from '../../components/Icon';
 import { formatClock } from './time';
 
 const ANNOUNCE_AT_SEC = [300, 60, 30];
@@ -19,6 +20,7 @@ export function Timer({ remainingMs }: { remainingMs: number }) {
 
   return (
     <div className={`timer ${tone}`}>
+      <Icon name="clock" size={22} className="timer__icon" />
       <span className="timer__label">Time left</span>
       <span
         className="timer__value"

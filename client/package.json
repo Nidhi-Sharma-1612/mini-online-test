@@ -12,6 +12,7 @@
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
     "@hookform/resolvers": "^7.0.12",
     "@mot/shared": "*",
     "@tanstack/react-query": "^5.108.7",
